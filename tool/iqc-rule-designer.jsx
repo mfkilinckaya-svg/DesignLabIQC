@@ -731,7 +731,7 @@ function computeAnalyte(analyte, settings) {
 /* ------------------------------------------------------------------ */
 
 const K_GRID = [];
-for (let v = 15; v <= 50; v++) K_GRID.push(v / 10);
+for (let v = 15; v <= 60; v++) K_GRID.push(v / 10);
 
 function searchRules(analyte, settings, strategy) {
   const tea = effectiveTea(analyte);
@@ -2045,7 +2045,7 @@ function MethodGuide({ settings }) {
         </p>
         <p>
           The search button does the picking by brute force: it tries every
-          combination between 1.5 and 5.0 in steps of 0.1, throws away anything over
+          combination between 1.5 and 6.0 in steps of 0.1, throws away anything over
           the false alarm allowance, and keeps the best survivor. Which survivor
           counts as best depends on the strategy you choose, because favouring the
           pathological levels and maximising the combined figure often point at
@@ -2207,7 +2207,7 @@ function MethodGuide({ settings }) {
           percent at K above 4.
         </p>
         <p>
-          The rule search enumerates K from 1.5 to 5.0 in steps of 0.1 at every level,
+          The rule search enumerates K from 1.5 to 6.0 in steps of 0.1 at every level,
           discards any combination whose combined false rejection exceeds the stated
           allowance, and returns the survivor scoring highest under the selected
           objective. Levels marked as fixed are held at their entered value. The shift
