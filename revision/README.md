@@ -6,7 +6,7 @@ Table numbers in script comments follow the working numbering: "Table 2" is manu
 
 | Folder | Content | Manuscript |
 |---|---|---|
-| `validation/` | Calculation engine of the tool (HTML and JSX), `analysis/hier2.py` and the spreadsheet compared with an exact SciPy reference over 3 450 conditions, Monte Carlo simulation (10^6 runs per condition, seed 20261211), published power functions and the study panel; multirule (1-3s/2-2s/R-4s) sensitivity analysis | Table S1, Table S2 |
+| `validation/` | Calculation engine of the tool (HTML and JSX), `analysis/hier2.py` and the spreadsheet compared with an exact SciPy reference over 3 450 conditions, Monte Carlo simulation (10^6 runs per condition, seed 20261211), published power functions and the study panel; multirule (1-3s/2-2s/R-4s) sensitivity analysis for the final rules (`multirule_final.py`; `multirule_sensitivity.py` is the earlier run on the initial-derivation rules) | Table S1, Table S2 |
 | `variance_components/` | Nested ANOVA variance components (analyser, analyser x lot, day, within-day), reproducibility CV with Satterthwaite CIs, REML check in R, rules under each imprecision estimate | Table S3, Table S4 |
 | `tea_clinical/` | Biological variation tiers (optimal, desirable, minimum) per measurand and the allowable total error chosen by clinical need; rule selection | Table 1, Table S8 |
 | `ped_p2/` | Error detection under an equal proportional shift, per level, with the shift at one level only, against the biological allowable bias and with the reproducibility CV at its 95% limits; retrospective application with Wilson CIs | Table 1, Table 2, Tables S5-S7, Table S9 |
@@ -20,6 +20,8 @@ Table numbers in script comments follow the working numbering: "Table 2" is manu
     python3 validation/scripts/excel_eval.py <repo>/excel/Kontrolregler_v1.1_template.xlsx
     node validation/scripts/anchors_and_panel.js <repo>/tool/iqc-rule-designer.html <repo>/results/final_TEa_and_rules.csv out
     python3 validation/scripts/multirule_sensitivity.py
+    # after step 4 (ped_p2): multirule for the final rules (Table S2)
+    python3 -I validation/scripts/multirule_final.py ped_p2/results/table2_eqshift.csv variance_components/results/variance_components.csv out/multirule_final.csv
 
     # 2. variance components
     python3 -I variance_components/scripts/vc_analysis.py <repo>/data/qc_measurements_2026-01_2026-07.csv out
@@ -38,3 +40,7 @@ Table numbers in script comments follow the working numbering: "Table 2" is manu
     python3 -I normality_and_figures/scripts/deviation_rerun.py <repo>/data/qc_measurements_2026-01_2026-07.csv out
 
 Each script prints its usage line when run without arguments. The final rule table is `ped_p2/results/table2_eqshift.csv` and the retrospective table `ped_p2/results/table3_retro_wilson.csv`.
+
+## Supporting Information
+
+`supplement/make_supp.py` assembles Tables S1–S10 from the result files above into Markdown (`python3 -I supplement/make_supp.py <repo> out/supp.md`); `pandoc` and `supplement/post_supp.py` turn it into the Word file.
