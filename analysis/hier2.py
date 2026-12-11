@@ -17,6 +17,7 @@ def gcf(x):
         if abs(u-1)<1e-16:break
     return o*math.exp(-x+.5*math.log(x)-.5723649429247001)
 def erfc_(e):
+    if e==0:return 1.0  # gser(0) would take log(0); occurs when k equals the shift exactly
     if e<0:return 2-erfc_(-e)
     t=e*e;return 1-gser(t) if t<1.5 else gcf(t)
 Phic=lambda e:.5*erfc_(e/math.sqrt(2))

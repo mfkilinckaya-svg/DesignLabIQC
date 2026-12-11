@@ -1,0 +1,19 @@
+analyte,K1,K2,K3
+Leukocytes,4,3,3
+Erythrocytes,3.3,3.5,3.8
+Hemoglobin,3.7,3,3
+Hematocrit,3,3.5,3
+MCV,4.1,4.1,4.1
+MCH,3,3,3
+MCHC,3,3,3
+RDW-CV,4,4,4
+Platelets,4,4.5,4.5
+Platelets fluorescent,4,5,6
+MPV,3,3,3
+Neutrophils abs.,3.5,3.5,4
+Lymphocytes abs.,3.5,3.5,3.5
+Monocytes abs.,4,4,4.2
+Eosinophils abs.,3.5,3.5,3.5
+Basophils abs.,3.5,3.5,4.5
+Reticulocytes,3.4,3.3,3.5
+Reticulocyte hemoglobin,5,5,5

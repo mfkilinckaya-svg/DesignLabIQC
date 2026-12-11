@@ -7,7 +7,7 @@ from matplotlib.lines import Line2D
 from scipy.stats import norm
 
 R = "../results/"
-OUT = "../figures/cca/"
+OUT = "../figures/colour/"
 panel = json.load(open("panel_from_tool.json"))
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.linewidth": 0.6,
